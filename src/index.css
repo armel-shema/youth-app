@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0b0e11;
+  --color-midnight-light: #1e2329;
+  --color-success: #02C076;
+  --color-danger: #CF304A;
+  --color-warning: #F0B90B;
+  --color-brand: #00d2ff;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-midnight text-gray-100 antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-[#1e2329] border border-white/5;
+  }
+  
+  .glass-card {
+    @apply bg-[#1e2329] rounded-xl p-4 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-brand hover:bg-brand/90 text-midnight font-bold py-3 px-4 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-[#2b3139] hover:bg-white/5 text-white font-medium py-3 px-4 rounded-lg transition-colors border border-white/5;
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center gap-1 text-gray-500 transition-colors;
+  }
+
+  .nav-item.active {
+    @apply text-brand;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Ticker Animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  display: flex;
+  width: fit-content;
+  animation: ticker 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
